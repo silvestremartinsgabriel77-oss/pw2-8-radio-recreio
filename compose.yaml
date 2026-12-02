@@ -1,0 +1,16 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: radio-recreio-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+    ports:
+      - "1433:1433"
+    volumes:
+      - radio-recreio-sqlserver-data:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  radio-recreio-sqlserver-data:

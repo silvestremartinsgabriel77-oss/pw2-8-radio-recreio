@@ -1,0 +1,66 @@
+{
+  "info": {
+    "_postman_id": "a5ef1ab2-44af-4a66-a047-8ef3fb0ef008",
+    "name": "Rádio Recreio - API",
+    "description": "Requisições para testar cadastro, consulta, edição, remoção e votação de músicas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "musicaId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Listar músicas",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/musicas-recreio" }
+    },
+    {
+      "name": "Cadastrar música (guarda o ID retornado)",
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "if (pm.response.code === 201) {",
+          "  const musica = pm.response.json();",
+          "  pm.collectionVariables.set('musicaId', musica.id);",
+          "}"
+        ] }
+      }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"O Sol\",\n  \"artista\": \"Vitor Kley\",\n  \"linkPlataforma\": \"https://open.spotify.com/\",\n  \"duracaoSegundos\": 210\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/musicas-recreio"
+      }
+    },
+    {
+      "name": "Buscar música por ID",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/musicas-recreio/{{musicaId}}" }
+    },
+    {
+      "name": "Atualizar título ou link",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"O Sol - versão atualizada\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/musicas-recreio/{{musicaId}}"
+      }
+    },
+    {
+      "name": "Votar na música",
+      "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/api/musicas-recreio/{{musicaId}}/votar" }
+    },
+    {
+      "name": "Remover música",
+      "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/musicas-recreio/{{musicaId}}" }
+    },
+    {
+      "name": "Validar duração acima de 5 minutos (esperado: 400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Faixa longa\",\n  \"artista\": \"Artista\",\n  \"linkPlataforma\": \"https://example.com/faixa\",\n  \"duracaoSegundos\": 301\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/musicas-recreio"
+      }
+    }
+  ]
+}

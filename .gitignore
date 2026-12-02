@@ -1,0 +1,28 @@
+# Java / Maven
+*.class
+target/
+*.jar
+*.war
+*.nar
+*.ear
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# Logs and operating system files
+*.log
+.DS_Store
+Thumbs.db
+hs_err_pid*
+replay_pid*
